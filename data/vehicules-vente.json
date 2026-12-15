@@ -1164,5 +1164,29 @@
       "/images/annonces/1786542256855_rrszz.jpg"
     ],
     "id": 47
+  },
+  {
+    "brand": "TOYOTA",
+    "model": "CHR",
+    "year": 2022,
+    "km": 0,
+    "price": 9000000,
+    "color": "NOIRE",
+    "fuel": "Essence",
+    "transmission": "Automatique",
+    "type": "SUV",
+    "engine": "4 CYLINDRES",
+    "doors": 4,
+    "status": "available",
+    "emoji": "🚗",
+    "desc": "Super propre, 4 Cylindres",
+    "photos": [
+      "/images/annonces/1797338789572_3mrj5.jpg",
+      "/images/annonces/1797338798292_o3m26.jpg",
+      "/images/annonces/1797338829512_jkcyc.jpg",
+      "/images/annonces/1797338846499_46ss4.jpg",
+      "/images/annonces/1797338853540_gcccz.jpg"
+    ],
+    "id": 48
   }
 ]
