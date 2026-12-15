@@ -1236,5 +1236,29 @@
       "/images/annonces/1797339650677_5s50a.jpg"
     ],
     "id": 50
+  },
+  {
+    "brand": "BMW",
+    "model": "M440i xDRIVE",
+    "year": 2021,
+    "km": 65000,
+    "price": 26000000,
+    "color": "BLANCHE",
+    "fuel": "Essence",
+    "transmission": "Automatique",
+    "type": "SUV",
+    "engine": "V6 Cylindres",
+    "doors": 4,
+    "status": "available",
+    "emoji": "🚗",
+    "desc": "Automatique 8 rapports, essence mild Hybrid 48, V6 Cylindres en ligne, TwinPower Turbo, xDrive intégrale ( 4x4)\nPuissance : 374ch/h, Vitesse max : 250km/h Car-play, Charge induction, Toit ouvrant, Interieur cuir.",
+    "photos": [
+      "/images/annonces/1797340021851_hcvq7.jpg",
+      "/images/annonces/1797340029265_0czh4.jpg",
+      "/images/annonces/1797340043014_gwbx4.jpg",
+      "/images/annonces/1797340056049_peq2d.jpg",
+      "/images/annonces/1797340064220_ryiss.jpg"
+    ],
+    "id": 51
   }
 ]
