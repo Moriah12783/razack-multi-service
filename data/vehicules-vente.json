@@ -1356,5 +1356,29 @@
       "/images/annonces/1797346401631_1yh5d.jpg"
     ],
     "id": 55
+  },
+  {
+    "brand": "KIA",
+    "model": "K4 GT-LINE 2026",
+    "year": 2026,
+    "km": 5,
+    "price": 25000000,
+    "color": "BLEUE",
+    "fuel": "Essence",
+    "transmission": "Automatique",
+    "type": "SUV",
+    "engine": "4 CYLINDRES",
+    "doors": 5,
+    "status": "available",
+    "emoji": "🚗",
+    "desc": "Boite automatique\nMoteur essence \nDémarrage Sart/stop\nInterieur cuir semi propre\nVolant multifonctions\nPalette au volant\nCaméra de recul\nCapteur Anticollision\nCapte aide de conduite\nVéhicules ultra intelligents",
+    "photos": [
+      "/images/annonces/1797346966161_tpvhm.jpg",
+      "/images/annonces/1797346974466_js0aj.jpg",
+      "/images/annonces/1797346986556_z2ayp.jpg",
+      "/images/annonces/1797347001113_jm3h2.jpg",
+      "/images/annonces/1797347008619_tpqsg.jpg"
+    ],
+    "id": 56
   }
 ]
