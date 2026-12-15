@@ -1260,5 +1260,29 @@
       "/images/annonces/1797340064220_ryiss.jpg"
     ],
     "id": 51
+  },
+  {
+    "brand": "CHANGAN",
+    "model": "UNI-Z 2026/2027 Full Options NEUVE",
+    "year": 2027,
+    "km": 0,
+    "price": 17800000,
+    "color": "BLANCHE",
+    "fuel": "Essence",
+    "transmission": "Automatique",
+    "type": "SUV",
+    "engine": "4 CYLINDRES",
+    "doors": 5,
+    "status": "available",
+    "emoji": "🚗",
+    "desc": "Automatique 4 Cylindres\nToit panoramique\nSièges en cuir electriques\nChauffants et ventilés\nEcran central 14,6 pouces\nCamera 360°\nRégulateur de vitesse adaptatif...",
+    "photos": [
+      "/images/annonces/1797340657887_ngfkn.jpg",
+      "/images/annonces/1797340666168_34vp3.jpg",
+      "/images/annonces/1797340674446_zpsgy.jpg",
+      "/images/annonces/1797340686812_u44zq.jpg",
+      "/images/annonces/1797340693014_zzi1l.jpg"
+    ],
+    "id": 52
   }
 ]
