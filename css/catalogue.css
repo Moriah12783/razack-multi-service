@@ -158,3 +158,11 @@ body { background: var(--off-white); }
 
 /* Accueil : 6 dernières annonces en 3 colonnes (3 + 3) */
 @media (min-width: 900px) { .rz-grid-3 { grid-template-columns: repeat(3, 1fr); } }
+
+/* Téléphone : filtres sur 2 colonnes pour voir les annonces plus tôt */
+@media (max-width: 520px) {
+  .rz-filters { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 12px; }
+  .rz-filters .rz-field { min-width: 0; }
+  .rz-filters .rz-field:nth-last-of-type(1):nth-of-type(odd) { grid-column: 1 / -1; }
+  .rz-filters .rz-btn { grid-column: 1 / -1; }
+}
