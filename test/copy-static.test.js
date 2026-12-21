@@ -41,3 +41,9 @@ test('copyStatic does not ship generator dev files (test/, build.js)', () => {
   assert.ok(!fs.existsSync(path.join(dst, 'build.js')), 'build.js not shipped');
   assert.ok(!fs.existsSync(path.join(dst, 'test')), 'test/ not shipped');
 });
+
+test('EXCLUDES couvre les dossiers de travail et les sources de contenu (refonte 2026-12)', () => {
+  for (const d of ['scripts', '.superpowers', '.claude', 'content', 'README.md', 'package-lock.json']) {
+    assert.ok(EXCLUDES.has(d), `EXCLUDES should contain ${d}`);
+  }
+});

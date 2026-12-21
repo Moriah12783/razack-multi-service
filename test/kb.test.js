@@ -38,3 +38,11 @@ test('buildKb marque un bien vendu comme indisponible (champ réel statut)', () 
   });
   assert.match(kb, /Villa Riviera .*indisponible/);
 });
+
+test('buildKb liste les pages du site, dont les 3 pages immobilières', () => {
+  const kb = buildKb(data);
+  assert.match(kb, /## PAGES DU SITE/);
+  for (const u of ['/residences-meublees', '/location-maisons', '/vente-immobiliere', '/vehicules-vente', '/vehicules-location', '/ameublement']) {
+    assert.ok(kb.includes('https://www.razak-multiservices.com' + u), u);
+  }
+});
