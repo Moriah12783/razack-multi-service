@@ -11,6 +11,7 @@ const { buildSitemap } = require('./lib/sitemap');
 const { copyStatic } = require('./lib/copy-static');
 const { buildKb } = require('./lib/kb');
 const { makeThumbs } = require('./lib/thumbs');
+const { applyShell } = require('./lib/render/shell');
 
 const ROOT = __dirname;
 const DIST = path.join(ROOT, 'dist');
@@ -52,6 +53,11 @@ function rmDist() {
 async function run() {
   rmDist();
   copyStatic(ROOT, DIST);
+  // Menu + pied de page communs sur les pages statiques (hors admin / carte OG)
+  for (const f of fs.readdirSync(DIST).filter(f => f.endsWith('.html') && !['admin.html', 'og-card.html'].includes(f))) {
+    const file = path.join(DIST, f);
+    fs.writeFileSync(file, applyShell(fs.readFileSync(file, 'utf8')), 'utf8');
+  }
 
   // Vignettes des cartes (photo principale de chaque annonce)
   const t0 = Date.now();
@@ -81,7 +87,7 @@ async function run() {
     // landing pages (only groups with >=1 item)
     for (const [value, group] of groupItems(items, cfg.groupBy)) {
       const url = landingUrl(key, cfg.groupBy, value);
-      writePage(url, renderLanding(key, cfg.groupBy, value, group));
+      writePage(url, renderLanding(key, cfg.groupBy, value, group, thumbs));
       sitemap.push({ path: url, priority: '0.7', changefreq: 'weekly' });
     }
     console.log(`[build] ${key}: ${items.length} fiches + ${groupItems(items, cfg.groupBy).size} landing`);

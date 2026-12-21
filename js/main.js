@@ -28,6 +28,57 @@ if (hamburger && navMenu) {
   });
 }
 
+// === MENU (refonte) : sous-menus + menu mobile ===
+(function () {
+  const burger = document.querySelector('.rz-burger');
+  const menu = document.getElementById('rz-menu');
+  const subs = Array.from(document.querySelectorAll('.rz-has-sub'));
+  function closeSubs(except) {
+    subs.forEach(li => {
+      if (li === except) return;
+      li.classList.remove('open');
+      const b = li.querySelector('.rz-sub-toggle');
+      if (b) b.setAttribute('aria-expanded', 'false');
+    });
+  }
+  subs.forEach(li => {
+    const btn = li.querySelector('.rz-sub-toggle');
+    if (!btn) return;
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const open = !li.classList.contains('open');
+      closeSubs(li);
+      li.classList.toggle('open', open);
+      btn.setAttribute('aria-expanded', String(open));
+    });
+  });
+  if (burger && menu) {
+    burger.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const open = !menu.classList.contains('open');
+      menu.classList.toggle('open', open);
+      burger.setAttribute('aria-expanded', String(open));
+      document.body.style.overflow = open ? 'hidden' : '';
+    });
+  }
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest || !e.target.closest('.rz-has-sub')) closeSubs(null);
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    closeSubs(null);
+    if (menu && menu.classList.contains('open')) {
+      menu.classList.remove('open');
+      if (burger) { burger.setAttribute('aria-expanded', 'false'); burger.focus(); }
+      document.body.style.overflow = '';
+    }
+  });
+  // Lien de la page courante
+  document.querySelectorAll('.rz-menu a, .rz-sub a').forEach(a => {
+    if (a.pathname === window.location.pathname.replace(/\.html$/, '')) a.setAttribute('aria-current', 'page');
+  });
+})();
+
 // Active nav link
 document.querySelectorAll('.nav-link').forEach(link => {
   if (link.href === window.location.href) link.classList.add('active');
