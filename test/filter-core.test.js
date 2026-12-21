@@ -50,3 +50,10 @@ test('cardMatches : égalité stricte sur quartier / type / formule', () => {
   assert.strictEqual(cardMatches({ formule: 'chauffeur' }, { formule: 'chauffeur' }), true);
   assert.strictEqual(cardMatches({ quartier: 'angre' }, {}), true);
 });
+
+test('keepKnownCriteria : une valeur absente des options du formulaire est ignorée', () => {
+  const { keepKnownCriteria } = load();
+  const allowed = { quartier: ['cocody', 'angre'], max: ['50000'] };
+  assert.deepStrictEqual(plain(keepKnownCriteria({ quartier: 'inconnu', max: 12345 }, allowed)), {});
+  assert.deepStrictEqual(plain(keepKnownCriteria({ quartier: 'cocody', max: 50000 }, allowed)), { quartier: 'cocody', max: 50000 });
+});

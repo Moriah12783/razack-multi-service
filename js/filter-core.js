@@ -32,3 +32,15 @@ function cardMatches(data, criteria) {
   if (criteria.chambres && !(Number(data.chambres) >= criteria.chambres)) return false;
   return true;
 }
+
+// Ne garde que les critères qui existent comme option dans le formulaire :
+// un lien partagé vers un quartier qui n'a plus d'annonce ne doit pas
+// vider la page pendant que le menu affiche « Tous ».
+function keepKnownCriteria(criteria, allowed) {
+  var out = {};
+  Object.keys(criteria).forEach(function (k) {
+    var list = allowed[k] || [];
+    if (list.indexOf(String(criteria[k])) !== -1) out[k] = criteria[k];
+  });
+  return out;
+}

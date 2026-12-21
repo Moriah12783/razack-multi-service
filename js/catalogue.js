@@ -8,8 +8,14 @@
     var counter = document.getElementById('rz-result-count');
     var noMatch = document.getElementById('rz-nomatch');
 
+    var allowed = {};
+    Array.prototype.forEach.call(form.querySelectorAll('select[name]'), function (sel) {
+      allowed[sel.name] = Array.prototype.map.call(sel.options, function (o) { return o.value; })
+        .filter(function (v) { return v !== ''; });
+    });
+
     var apply = function (search) {
-      var criteria = parseCriteria(search);
+      var criteria = keepKnownCriteria(parseCriteria(search), allowed);
       var shown = 0;
       cards.forEach(function (card) {
         var ok = cardMatches(card.dataset, criteria);

@@ -69,3 +69,11 @@ test("la fiche d'un bien à vendre pointe vers /vente-immobiliere", () => {
   const html = renderDetail(bien(5, 'vente'), 'immobilier', []);
   assert.match(html, /<a href="\/vente-immobiliere">Vente immobilière<\/a>/);
 });
+
+test('renderCatalogue : toutes les annonces indisponibles → message + WhatsApp, cartes gardées', () => {
+  const items = [bien(1, 'court-sejour', { statut: 'sold' }), bien(3, 'court-sejour', { statut: 'sold' })];
+  const html = renderCatalogue('residences-meublees', items, new Map());
+  assert.ok(html.includes('Aucune annonce pour le moment'));
+  assert.ok(html.includes('wa.me/2250797388202'));
+  assert.strictEqual((html.match(/class="rz-card"/g) || []).length, 2);
+});
