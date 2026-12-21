@@ -10,6 +10,7 @@ const { renderBlogIndex } = require('./lib/render/blog-index');
 const { buildSitemap } = require('./lib/sitemap');
 const { copyStatic } = require('./lib/copy-static');
 const { buildKb } = require('./lib/kb');
+const { makeThumbs } = require('./lib/thumbs');
 
 const ROOT = __dirname;
 const DIST = path.join(ROOT, 'dist');
@@ -48,9 +49,15 @@ function rmDist() {
   }
 }
 
-function run() {
+async function run() {
   rmDist();
   copyStatic(ROOT, DIST);
+
+  // Vignettes des cartes (photo principale de chaque annonce)
+  const t0 = Date.now();
+  const firstPhotos = Object.keys(CATEGORIES).flatMap(k => loadCategory(k).map(it => (it.photos && it.photos[0]) || it.photo));
+  const thumbs = await makeThumbs(DIST, firstPhotos);
+  console.log(`[thumbs] ${thumbs.size} vignettes en ${((Date.now() - t0) / 1000).toFixed(1)}s`);
 
   const sitemap = [
     { path: '/', priority: '1.0', changefreq: 'weekly' },
@@ -107,4 +114,4 @@ function run() {
   console.log(`[build] assistant-kb.txt écrit (${kb.length} caractères)`);
 }
 
-run();
+run().catch(err => { console.error(err); process.exit(1); });
