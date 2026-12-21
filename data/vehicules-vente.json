@@ -1380,5 +1380,29 @@
       "/images/annonces/1797347008619_tpqsg.jpg"
     ],
     "id": 56
+  },
+  {
+    "brand": "SUZUKI",
+    "model": "FRONX",
+    "year": 2025,
+    "km": 0,
+    "price": 9500000,
+    "color": "GRISE",
+    "fuel": "Essence",
+    "transmission": "Automatique",
+    "type": "SUV",
+    "engine": "4 CYLINDRES",
+    "doors": 5,
+    "status": "available",
+    "emoji": "🚗",
+    "desc": "Très propre\nConcessionnaires CFAO",
+    "photos": [
+      "/images/annonces/1797895004509_e4t91.jpg",
+      "/images/annonces/1797895012116_2vo72.jpg",
+      "/images/annonces/1797895020883_7xkby.jpg",
+      "/images/annonces/1797895038477_tjgal.jpg",
+      "/images/annonces/1797895046047_ts9zr.jpg"
+    ],
+    "id": 57
   }
 ]
