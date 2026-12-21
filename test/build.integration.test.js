@@ -34,7 +34,12 @@ test('landing pages live under distinct namespaces and do not collide with detai
     + htmlCount(path.join(DIST, 'vehicules-location'))
     + htmlCount(path.join(DIST, 'immobilier'))
     + htmlCount(path.join(DIST, 'ameublement'));
-  assert.strictEqual(detailTotal, 86, 'exactly 86 detail pages');
+  // Une fiche par annonce : le total suit les données publiées par l'admin
+  // (un nombre figé cassait le test à chaque nouvelle annonce).
+  const { loadCategory } = require('../lib/data');
+  const expected = ['vente', 'location', 'immobilier', 'ameublement']
+    .reduce((n, k) => n + loadCategory(k).length, 0);
+  assert.strictEqual(detailTotal, expected, `exactly ${expected} detail pages`);
   const sm = fs.readFileSync(path.join(DIST, 'sitemap.xml'), 'utf8');
   assert.match(sm, /\/immobilier\/quartier\//, 'sitemap has immobilier landing namespace');
   assert.match(sm, /\/ameublement\/piece\//, 'sitemap has ameublement landing namespace');
