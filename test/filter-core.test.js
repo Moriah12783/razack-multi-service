@@ -57,3 +57,12 @@ test('keepKnownCriteria : une valeur absente des options du formulaire est ignor
   assert.deepStrictEqual(plain(keepKnownCriteria({ quartier: 'inconnu', max: 12345 }, allowed)), {});
   assert.deepStrictEqual(plain(keepKnownCriteria({ quartier: 'cocody', max: 50000 }, allowed)), { quartier: 'cocody', max: 50000 });
 });
+
+test('cardMatches : une carte porte plusieurs lieux (quartier + commune)', () => {
+  const { cardMatches } = load();
+  assert.strictEqual(cardMatches({ quartier: 'angre cocody' }, { quartier: 'cocody' }), true);
+  assert.strictEqual(cardMatches({ quartier: 'angre cocody' }, { quartier: 'angre' }), true);
+  assert.strictEqual(cardMatches({ quartier: 'angre cocody' }, { quartier: 'yopougon' }), false);
+  assert.strictEqual(cardMatches({ marque: 'toyota' }, { marque: 'toyota' }), true);
+  assert.strictEqual(cardMatches({ marque: 'toyota' }, { marque: 'kia' }), false);
+});

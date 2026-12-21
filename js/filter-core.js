@@ -1,7 +1,7 @@
 // Logique de filtrage du catalogue (navigateur). Testée par test/filter-core.test.js.
 // Les cartes portent des data-* déjà normalisés au build (slug) ; les
 // critères viennent de l'URL (?quartier=…&max=…) et sont normalisés ici.
-var FILTER_KEYS = ['quartier', 'type', 'fuel', 'transmission', 'room', 'formule'];
+var FILTER_KEYS = ['quartier', 'type', 'marque', 'fuel', 'transmission', 'room', 'formule'];
 var NUMBER_KEYS = ['max', 'chambres'];
 
 function filterSlug(s) {
@@ -26,7 +26,8 @@ function parseCriteria(search) {
 function cardMatches(data, criteria) {
   for (var i = 0; i < FILTER_KEYS.length; i++) {
     var k = FILTER_KEYS[i];
-    if (criteria[k] && data[k] !== criteria[k]) return false;
+    // data[k] peut porter plusieurs valeurs : « angre cocody »
+    if (criteria[k] && (' ' + (data[k] || '') + ' ').indexOf(' ' + criteria[k] + ' ') === -1) return false;
   }
   if (criteria.max && data.prix !== '' && data.prix != null && Number(data.prix) > criteria.max) return false;
   if (criteria.chambres && !(Number(data.chambres) >= criteria.chambres)) return false;

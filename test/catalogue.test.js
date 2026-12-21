@@ -77,3 +77,27 @@ test('renderCatalogue : toutes les annonces indisponibles → message + WhatsApp
   assert.ok(html.includes('wa.me/2250797388202'));
   assert.strictEqual((html.match(/class="rz-card"/g) || []).length, 2);
 });
+
+test('lieux : liste complète du Grand Abidjan, carte rattachée à quartier + commune', () => {
+  const html = renderCatalogue('residences-meublees', [bien(1, 'court-sejour', { quartier: 'ANGRE CAFEIER 5' })], new Map());
+  assert.match(html, /<option value="yopougon">Yopougon<\/option>/);
+  assert.match(html, /<option value="grand-bassam">Grand-Bassam<\/option>/);
+  assert.match(html, /<optgroup label="Quartiers">/);
+  assert.match(html, /data-quartier="angre cocody"/);
+});
+
+test('automobile : toutes les marques et tous les types proposés', () => {
+  const car = { id: 1, slug: 'x', url: '/vehicules-vente/x', category: 'vente', brand: 'LAND CRUISER', model: '70',
+    year: 2022, type: 'SUV', price: 1000, status: 'available', photos: [] };
+  const html = renderCatalogue('vehicules-vente', [car], new Map());
+  assert.match(html, /<select name="marque"/);
+  for (const m of ['peugeot', 'hyundai', 'mercedes-benz', 'byd']) assert.ok(html.includes(`<option value="${m}">`), m);
+  assert.ok(html.includes('<option value="pick-up">') && html.includes('<option value="berline">'));
+  assert.match(html, /data-marque="toyota"/);
+});
+
+test('aucun résultat après filtrage : bouton WhatsApp « on cherche pour vous »', () => {
+  const html = renderCatalogue('residences-meublees', [bien(1, 'court-sejour')], new Map());
+  const nomatch = html.slice(html.indexOf('id="rz-nomatch"'));
+  assert.ok(nomatch.slice(0, nomatch.indexOf('</div>')).includes('wa.me/2250797388202'));
+});

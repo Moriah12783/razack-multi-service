@@ -14,7 +14,7 @@ test('renderCard : lien, titre échappé, prix + unité, attributs de filtre', (
   assert.ok(html.includes('Studio &lt;Riviera&gt;'));
   assert.ok(html.includes('30 000 FCFA'));
   assert.ok(html.includes('/ jour'), 'unité « 1 JOUR » normalisée en « / jour »');
-  assert.ok(html.includes('data-quartier="angre"'));
+  assert.ok(html.includes('data-quartier="angre cocody"'));
   assert.ok(html.includes('data-prix="30000"'));
   assert.ok(html.includes('data-chambres="1"'));
   assert.ok(html.includes('data-mode="court-sejour"'));

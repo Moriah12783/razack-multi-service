@@ -47,3 +47,10 @@ test('accueil : photo du directeur, canonical, contenu repris', () => {
   assert.ok(html.includes('Trois pôles, une vision'));
   assert.ok(html.includes('"@type"'));
 });
+
+test('accueil : un onglet peut proposer plusieurs critères (type + marque)', () => {
+  const t2 = tabs.map(t => ({ ...t }));
+  t2[3] = { ...t2[3], fields: [{ name: 'type', options: [{ value: 'suv', label: 'SUV' }] }, { name: 'marque', options: [{ value: 'toyota', label: 'Toyota' }] }] };
+  const html = renderHome({ latest, testimonials, tabs: t2 }, new Map());
+  assert.ok(html.includes('name="marque"') && html.includes('<option value="toyota">Toyota</option>'));
+});
