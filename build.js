@@ -12,6 +12,8 @@ const { copyStatic } = require('./lib/copy-static');
 const { buildKb } = require('./lib/kb');
 const { makeThumbs } = require('./lib/thumbs');
 const { applyShell } = require('./lib/render/shell');
+const { renderCatalogue, renderImmoHub } = require('./lib/render/catalogue');
+const { PAGES } = require('./lib/pages');
 
 const ROOT = __dirname;
 const DIST = path.join(ROOT, 'dist');
@@ -80,7 +82,7 @@ async function run() {
     // detail pages
     for (const item of items) {
       const related = items.filter(r => r.slug !== item.slug && r[cfg.groupBy] === item[cfg.groupBy] && r.status !== 'sold').slice(0, 3);
-      writePage(item.url, renderDetail(item, key, related));
+      writePage(item.url, renderDetail(item, key, related, thumbs));
       sitemap.push({ path: item.url, priority: '0.7', changefreq: 'weekly' });
     }
 
@@ -92,6 +94,18 @@ async function run() {
     }
     console.log(`[build] ${key}: ${items.length} fiches + ${groupItems(items, cfg.groupBy).size} landing`);
   }
+
+  // Pages catalogue (annonces dans le HTML + filtres) et aiguillage /immobilier
+  const all = Object.keys(CATEGORIES).flatMap(k => loadCategory(k));
+  const byPage = {};
+  for (const key of Object.keys(PAGES)) {
+    const page = PAGES[key];
+    byPage[key] = all.filter(page.filter);
+    writePage(page.url, renderCatalogue(key, all, thumbs));
+    if (!sitemap.some(e => e.path === page.url)) sitemap.push({ path: page.url, priority: '0.9', changefreq: 'weekly' });
+  }
+  writePage('/immobilier', renderImmoHub(byPage, thumbs));
+  console.log(`[build] catalogue: ${Object.keys(PAGES).length} pages + /immobilier`);
 
   // Blog
   const articles = loadArticles();

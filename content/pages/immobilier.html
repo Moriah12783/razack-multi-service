@@ -1,0 +1,143 @@
+<!-- Contenu repris mot pour mot de l'ancienne page immobilier.html (refonte 2026-12) -->
+
+<!--styles-->
+  <style>
+    .immo-tabs { display: flex; gap: 4px; background: var(--gray-100); padding: 4px; border-radius: var(--radius-sm); margin-bottom: 32px; }
+    .immo-tab { flex: 1; padding: 14px 20px; border-radius: 6px; font-weight: 600; font-size: .9rem; color: var(--gray-600); transition: var(--transition); cursor: pointer; text-align: center; font-family: var(--font-body); border: none; background: none; }
+    .immo-tab.active { background: var(--white); color: var(--navy); box-shadow: var(--shadow-sm); }
+    .immo-tab span { display: block; font-size: .7rem; font-weight: 400; color: var(--gray-400); margin-top: 2px; }
+    .immo-tab.active span { color: var(--gold); }
+    .listing-card-immo { background: var(--white); border-radius: var(--radius-md); overflow: hidden; box-shadow: var(--shadow-sm); transition: var(--transition); border: 1px solid var(--gray-200); }
+    .listing-card-immo:hover { transform: translateY(-6px); box-shadow: var(--shadow-md); }
+    .immo-image { height: 220px; position: relative; overflow: hidden; }
+    .immo-image-placeholder { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; }
+    .immo-badges { position: absolute; top: 12px; left: 12px; display: flex; flex-direction: column; gap: 6px; }
+    .immo-body { padding: 20px; }
+    .immo-title { font-family: var(--font-display); font-size: 1.1rem; font-weight: 600; color: var(--navy); margin-bottom: 4px; }
+    .immo-location { font-size: .82rem; color: var(--gray-400); margin-bottom: 12px; display: flex; align-items: center; gap: 4px; }
+    .immo-features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; padding: 12px; background: var(--off-white); border-radius: var(--radius-sm); }
+    .immo-feature { text-align: center; }
+    .immo-feature-icon { font-size: 1.1rem; }
+    .immo-feature-value { font-weight: 700; color: var(--navy); font-size: .9rem; }
+    .immo-feature-label { font-size: .65rem; color: var(--gray-400); text-transform: uppercase; letter-spacing: .05em; }
+    .immo-price { font-family: var(--font-display); font-size: 1.25rem; font-weight: 700; color: var(--gold); margin-bottom: 14px; }
+    .immo-actions { display: flex; gap: 8px; }
+    .quartiers-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .quartier-btn { padding: 16px; border-radius: var(--radius-md); background: var(--white); border: 1.5px solid var(--gray-200); text-align: center; cursor: pointer; transition: var(--transition); font-family: var(--font-body); }
+    .quartier-btn:hover, .quartier-btn.active { border-color: var(--gold); background: rgba(201,168,76,.06); }
+    .quartier-btn .q-name { font-weight: 700; color: var(--navy); font-size: .9rem; }
+    .quartier-btn .q-count { font-size: .75rem; color: var(--gray-400); margin-top: 4px; }
+    .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.6); z-index: 2000; align-items: center; justify-content: center; padding: 20px; }
+    .modal-overlay.open { display: flex; }
+    .modal-box { background: var(--white); border-radius: var(--radius-lg); padding: 40px; max-width: 560px; width: 100%; max-height: 90vh; overflow-y: auto; position: relative; }
+    .modal-close { position: absolute; top: 16px; right: 16px; width: 36px; height: 36px; border-radius: 50%; background: var(--gray-100); display: flex; align-items: center; justify-content: center; font-size: 1.2rem; cursor: pointer; transition: var(--transition); border: none; }
+    .modal-close:hover { background: var(--navy); color: var(--white); }
+    @media(max-width:768px) {
+      .quartiers-grid { grid-template-columns: repeat(2, 1fr); }
+      .immo-features { grid-template-columns: repeat(3, 1fr); }
+    }
+    .page-hero { background: linear-gradient(135deg, rgba(6,15,34,0.45) 0%, rgba(10,31,68,0.40) 100%), url('images/hero-immo.webp') center center / cover no-repeat !important; }
+    .faq-item { border-bottom: 1px solid var(--gray-200); }
+    .faq-question { width: 100%; background: none; border: none; text-align: left; padding: 20px 0; font-family: var(--font-display); font-size: 1rem; font-weight: 600; color: var(--navy); cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+    .faq-question::after { content: '+'; font-size: 1.4rem; color: var(--gold); flex-shrink: 0; transition: transform .3s; }
+    .faq-question.open::after { transform: rotate(45deg); }
+    .faq-answer { max-height: 0; overflow: hidden; transition: max-height .35s ease; }
+    .faq-answer p { padding-bottom: 18px; color: var(--gray-600); line-height: 1.7; }
+  </style>
+
+<!--intro-->
+<!-- INTRO SEO -->
+<section class="section" style="background:var(--white);padding:48px 0 0">
+  <div class="container">
+    <div style="max-width:820px">
+      <h2>Immobilier à Abidjan — vente, location et court séjour</h2>
+      <p>RAZAK Multi Service propose un large catalogue de <strong>biens immobiliers à Abidjan</strong> : appartements, villas, maisons individuelles et bureaux en vente ou à louer. Que vous cherchiez une résidence principale, un investissement locatif ou un logement en court séjour, notre équipe sélectionne des biens de qualité dans les quartiers les plus prisés d'Abidjan : <strong>Cocody, Riviera, Angré, Plateau, Marcory, Bingerville, Yopougon</strong>.</p>
+      <p>Chaque bien est vérifié sur place. Nous vous accompagnons de la première visite jusqu'à la signature — avec un interlocuteur unique joignable sur <strong>WhatsApp au +225 07 97 38 82 02</strong>. Décrivez votre projet et recevez une sélection personnalisée sous 24 h.</p>
+    </div>
+  </div>
+</section>
+
+<!--extra-->
+<!-- QUARTIERS -->
+<section class="section" style="background:var(--white)">
+  <div class="container">
+    <div class="section-header">
+      <span class="eyebrow">Grand Abidjan</span>
+      <h2>Nos zones de couverture</h2>
+      <p>Nous couvrons tous les quartiers du Grand Abidjan et ses environs.</p>
+    </div>
+    <div class="quartiers-grid">
+      <button class="quartier-btn" onclick="filterByQuartier('Cocody')"><div class="q-name">🏘️ Cocody</div><div class="q-count">Résidentiel haut standing</div></button>
+      <button class="quartier-btn" onclick="filterByQuartier('Riviera')"><div class="q-name">🌴 Riviera</div><div class="q-count">Quartier prisé d'Abidjan</div></button>
+      <button class="quartier-btn" onclick="filterByQuartier('Angré')"><div class="q-name">🏙️ Angré</div><div class="q-count">Dynamique et moderne</div></button>
+      <button class="quartier-btn" onclick="filterByQuartier('Deux-Plateaux')"><div class="q-name">🌿 Deux-Plateaux</div><div class="q-count">Calme et résidentiel</div></button>
+      <button class="quartier-btn" onclick="filterByQuartier('Marcory')"><div class="q-name">🏖️ Marcory</div><div class="q-count">Zone 4, bord de lagune</div></button>
+      <button class="quartier-btn" onclick="filterByQuartier('Zone 4')"><div class="q-name">🌊 Zone 4</div><div class="q-count">Vue mer, standing</div></button>
+      <button class="quartier-btn" onclick="filterByQuartier('Yopougon')"><div class="q-name">🏢 Yopougon</div><div class="q-count">Grande commune d'Abidjan</div></button>
+      <button class="quartier-btn" onclick="filterByQuartier('Bingerville')"><div class="q-name">🌳 Bingerville</div><div class="q-count">Verdure et tranquillité</div></button>
+      <button class="quartier-btn" onclick="filterByQuartier('Plateau')"><div class="q-name">🏛️ Plateau</div><div class="q-count">Centre des affaires</div></button>
+      <button class="quartier-btn" onclick="filterByQuartier('Grand-Bassam')"><div class="q-name">🏝️ Grand-Bassam</div><div class="q-count">Bord de mer, classé UNESCO</div></button>
+      <button class="quartier-btn" onclick="filterByQuartier('Abobo')"><div class="q-name">🏘️ Abobo</div><div class="q-count">Accessible et populaire</div></button>
+      <button class="quartier-btn" onclick="filterByQuartier('Songon')"><div class="q-name">🌾 Songon</div><div class="q-count">Nature, espace, quiétude</div></button>
+    </div>
+  </div>
+</section>
+
+
+<!-- FAQ IMMOBILIER -->
+<section class="section" style="background:var(--white)">
+  <div class="container">
+    <div class="section-header">
+      <span class="eyebrow">Questions fréquentes</span>
+      <h2>Immobilier à Abidjan — FAQ</h2>
+    </div>
+    <div style="max-width:800px;margin:0 auto">
+      <div class="faq-item">
+        <button class="faq-question">Quels quartiers couvrez-vous pour l'immobilier à Abidjan ?</button>
+        <div class="faq-answer"><p>Nous couvrons l'ensemble du Grand Abidjan : Cocody, Riviera, Angré, Plateau, Marcory, Bingerville, Yopougon, Abobo, Treichville et Grand-Bassam. Précisez le quartier recherché dans votre message WhatsApp pour une sélection ciblée.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">Proposez-vous des biens à acheter et à louer ?</button>
+        <div class="faq-answer"><p>Oui, notre catalogue comprend des biens à la vente (appartements, villas, terrains) et à la location (longue durée et court séjour). Utilisez les onglets de filtrage pour afficher uniquement le type de transaction qui vous intéresse.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">Comment organiser une visite d'un bien immobilier ?</button>
+        <div class="faq-answer"><p>Il suffit de cliquer sur "Organiser une visite" depuis la fiche du bien ou de nous contacter directement sur WhatsApp au <strong>+225 07 97 38 82 02</strong>. Nous confirmons un créneau sous 24 h et vous accompagnons sur place.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">Les prix affichés sont-ils négociables ?</button>
+        <div class="faq-answer"><p>Les prix indiqués sont des prix de référence. Selon le bien et le propriétaire, une négociation est possible. Notre équipe vous accompagne dans cette démarche pour obtenir les meilleures conditions.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">Puis-je confier un bien à RAZAK Multi Service pour le vendre ou le louer ?</button>
+        <div class="faq-answer"><p>Oui, RAZAK Multi Service prend en charge la mise en marché de votre bien immobilier : photos, diffusion, visites et gestion des contacts. Contactez-nous sur WhatsApp pour discuter des modalités.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type":"Question","name":"Quels quartiers couvrez-vous pour l'immobilier à Abidjan ?","acceptedAnswer":{"@type":"Answer","text":"Nous couvrons Cocody, Riviera, Angré, Plateau, Marcory, Bingerville, Yopougon, Abobo, Treichville et Grand-Bassam."}},
+    {"@type":"Question","name":"Proposez-vous des biens à acheter et à louer ?","acceptedAnswer":{"@type":"Answer","text":"Oui, le catalogue comprend des biens à la vente et à la location (longue durée et court séjour)."}},
+    {"@type":"Question","name":"Comment organiser une visite d'un bien immobilier ?","acceptedAnswer":{"@type":"Answer","text":"Cliquez sur 'Organiser une visite' depuis la fiche ou contactez-nous sur WhatsApp au +225 07 97 38 82 02. Nous confirmons un créneau sous 24 h."}},
+    {"@type":"Question","name":"Les prix affichés sont-ils négociables ?","acceptedAnswer":{"@type":"Answer","text":"Les prix sont des prix de référence. Une négociation est possible selon le bien et le propriétaire, et nous vous accompagnons dans cette démarche."}},
+    {"@type":"Question","name":"Puis-je confier un bien à RAZAK Multi Service pour le vendre ou le louer ?","acceptedAnswer":{"@type":"Answer","text":"Oui, nous prenons en charge la mise en marché : photos, diffusion, visites et gestion des contacts."}}
+  ]
+}
+</script>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="cta-content">
+    <span class="eyebrow">Vous ne trouvez pas ?</span>
+    <h2>Décrivez votre bien idéal</h2>
+    <p>Contactez-nous sur WhatsApp avec vos critères. Nous vous proposons des biens adaptés à votre budget et vos besoins.</p>
+    <div class="cta-actions">
+      <a href="https://wa.me/2250797388202?text=Bonjour%20RAZAK%2C%20je%20recherche%20un%20bien%20immobilier.%20Voici%20mes%20critères%20:" target="_blank" class="btn btn-whatsapp btn-lg">📱 Décrire ma recherche</a>
+      <a href="/contact" class="btn btn-outline-white btn-lg">✉️ Formulaire de contact</a>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,297 @@
+<!-- Contenu repris mot pour mot de l'ancienne page ameublement.html (refonte 2026-12) -->
+
+<!--styles-->
+  <style>
+    /* ── NAVIGATION PIÈCES ── */
+    .rooms-nav { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 8px; scrollbar-width: none; }
+    .rooms-nav::-webkit-scrollbar { display: none; }
+    .room-tab { display: flex; align-items: center; gap: 6px; padding: 10px 18px; border-radius: 30px; border: 1.5px solid var(--gray-200); background: var(--white); font-weight: 600; font-size: .875rem; color: var(--gray-600); cursor: pointer; transition: var(--transition); white-space: nowrap; font-family: var(--font-body); }
+    .room-tab:hover, .room-tab.active { border-color: var(--gold); background: rgba(201,168,76,.08); color: var(--navy); }
+
+    /* ── SOUS-CATÉGORIES ── */
+    .subcats-nav { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 24px; scrollbar-width: none; flex-wrap: wrap; }
+    .subcats-nav::-webkit-scrollbar { display: none; }
+    .subcat-btn { padding: 5px 13px; border-radius: 20px; border: 1px solid var(--gray-200); background: var(--white); font-size: .78rem; color: var(--gray-600); cursor: pointer; transition: var(--transition); font-family: var(--font-body); white-space: nowrap; }
+    .subcat-btn:hover { border-color: var(--navy); color: var(--navy); }
+    .subcat-btn.active { border-color: var(--navy); background: var(--navy); color: var(--white); }
+    .subcat-btn.soon { opacity: .55; }
+
+    /* ── SECTION PIÈCE ── */
+    .room-section { margin-bottom: 52px; }
+    .room-section-title { font-family: var(--font-display); font-size: 1.35rem; font-weight: 700; color: var(--navy); margin-bottom: 20px; padding-bottom: 12px; border-bottom: 2px solid var(--gray-200); display: flex; align-items: center; gap: 10px; }
+
+    /* ── CARTES PRODUITS ── */
+    .meuble-card { background: var(--white); border-radius: var(--radius-md); overflow: hidden; box-shadow: var(--shadow-sm); transition: var(--transition); border: 1px solid var(--gray-200); }
+    .meuble-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-md); }
+    .meuble-image { height: 200px; position: relative; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 8px; background: linear-gradient(135deg, #1a2a3a, #0A1F44); }
+    .meuble-body { padding: 20px; }
+    .meuble-cat { font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--gold); margin-bottom: 8px; }
+    .meuble-title { font-family: var(--font-display); font-size: 1.05rem; font-weight: 600; color: var(--navy); margin-bottom: 6px; }
+    .meuble-desc { font-size: .82rem; color: var(--gray-600); line-height: 1.5; margin-bottom: 14px; }
+    .meuble-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 14px; }
+    .meuble-tag { background: var(--off-white); color: var(--gray-600); padding: 3px 8px; border-radius: 20px; font-size: .7rem; }
+    .meuble-price { font-family: var(--font-display); font-size: 1.15rem; font-weight: 700; color: var(--gold); margin-bottom: 14px; }
+
+    /* ── BIENTÔT DISPONIBLE ── */
+    .coming-soon-section-label { font-size: .78rem; font-weight: 700; color: var(--gray-400); text-transform: uppercase; letter-spacing: .1em; margin: 28px 0 14px; display: flex; align-items: center; gap: 8px; }
+    .coming-soon-section-label::after { content: ''; flex: 1; height: 1px; background: var(--gray-200); }
+    .coming-soon-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+    .cs-card { background: var(--white); border: 2px dashed var(--gray-200); border-radius: var(--radius-md); padding: 18px 12px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 6px; transition: var(--transition); }
+    .cs-card:hover { border-color: var(--gold); }
+    .cs-card .cs-emoji { font-size: 1.6rem; }
+    .cs-card .cs-name { font-size: .8rem; font-weight: 600; color: var(--navy); line-height: 1.3; }
+    .cs-card .cs-badge { background: var(--off-white); color: var(--gray-400); padding: 2px 10px; border-radius: 20px; font-size: .65rem; letter-spacing: .04em; font-weight: 600; }
+    .cs-card .cs-link { font-size: .7rem; color: var(--gold); text-decoration: none; font-weight: 600; margin-top: 4px; }
+    .cs-card .cs-link:hover { text-decoration: underline; }
+
+    /* ── PACKS & AUTRES ── */
+    .pack-highlight { background: linear-gradient(135deg, var(--navy), var(--navy-light)); color: var(--white); border-radius: var(--radius-lg); padding: 40px; margin-bottom: 24px; display: grid; grid-template-columns: 1fr auto; gap: 32px; align-items: center; }
+    .pack-highlight h3 { font-family: var(--font-display); font-size: 1.6rem; margin-bottom: 12px; }
+    .pack-highlight p { color: rgba(255,255,255,.75); margin-bottom: 20px; line-height: 1.6; }
+    .pack-inclus { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+    .pack-item { background: rgba(201,168,76,.2); color: var(--gold-light); padding: 4px 12px; border-radius: 20px; font-size: .78rem; font-weight: 600; }
+    .pack-price { font-family: var(--font-display); font-size: 2.5rem; font-weight: 700; color: var(--gold); white-space: nowrap; }
+    .pack-label { font-size: .75rem; color: rgba(255,255,255,.5); margin-bottom: 4px; }
+    .devis-section { background: var(--off-white); border-radius: var(--radius-lg); padding: 48px; }
+    .avantages-ameublement { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    .avantage-a { text-align: center; padding: 28px 16px; }
+    .avantage-a .av-icon { font-size: 2.5rem; margin-bottom: 14px; }
+    .avantage-a h4 { font-family: var(--font-display); font-size: 1rem; color: var(--navy); margin-bottom: 8px; }
+    .avantage-a p { font-size: .85rem; color: var(--gray-600); line-height: 1.5; }
+    @media(max-width:768px) {
+      .avantages-ameublement { grid-template-columns: 1fr 1fr; }
+      .pack-highlight { grid-template-columns: 1fr; }
+      .coming-soon-grid { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); }
+    }
+    .faq-item { border-bottom: 1px solid var(--gray-200); }
+    .faq-question { width: 100%; background: none; border: none; text-align: left; padding: 20px 0; font-family: var(--font-display); font-size: 1rem; font-weight: 600; color: var(--navy); cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+    .faq-question::after { content: '+'; font-size: 1.4rem; color: var(--gold); flex-shrink: 0; transition: transform .3s; }
+    .faq-question.open::after { transform: rotate(45deg); }
+    .faq-answer { max-height: 0; overflow: hidden; transition: max-height .35s ease; }
+    .faq-answer p { padding-bottom: 18px; color: var(--gray-600); line-height: 1.7; }
+  </style>
+
+<!--intro-->
+<!-- INTRO SEO -->
+<section class="section" style="background:var(--white);padding:48px 0 0">
+  <div class="container">
+    <div style="max-width:820px">
+      <h2>Meubles et ameublement à Abidjan — livraison et installation incluses</h2>
+      <p>RAZAK Multi Service vous propose une large sélection de <strong>meubles à Abidjan</strong> pour équiper tous vos espaces : salon, chambre, salle à manger, bureau et espace professionnel. Canapés, lits, tables, bibliothèques, meubles TV — des pièces de qualité adaptées au style de vie ivoirien, à des <strong>prix transparents sans frais cachés</strong>.</p>
+      <p>Nos <strong>packs ameublement clé en main</strong> (Pack Maison complet, Pack Bureau) vous permettent d'équiper un logement entier en une seule commande, avec <strong>livraison et installation incluses</strong> dans tout Abidjan. Contactez-nous sur <strong>WhatsApp au +225 07 97 38 82 02</strong> pour un devis gratuit sous 24 h.</p>
+    </div>
+  </div>
+</section>
+
+<!--extra-->
+<!-- PACKS AMEUBLEMENT -->
+<section class="section" style="background:var(--white)">
+  <div class="container">
+    <div class="section-header">
+      <span class="eyebrow">Tout inclus</span>
+      <h2>Nos packs ameublement</h2>
+      <p>Équipez votre maison entière en une seule commande. Nous gérons la livraison et l'installation.</p>
+    </div>
+
+    <div class="pack-highlight">
+      <div>
+        <h3>🏠 Pack Maison Complète</h3>
+        <p>Tout ce qu'il vous faut pour emménager immédiatement : salon, chambre, salle à manger. Livraison et installation incluses à Abidjan.</p>
+        <div class="pack-inclus">
+          <span class="pack-item">🛋️ Canapé + fauteuils</span>
+          <span class="pack-item">🛏️ Lit + matelas + table de nuit</span>
+          <span class="pack-item">🍽️ Table à manger 6 places</span>
+          <span class="pack-item">📺 Meuble TV</span>
+          <span class="pack-item">🎨 Déco complète</span>
+          <span class="pack-item">🚚 Livraison incluse</span>
+        </div>
+        <a href="https://wa.me/2250797388202?text=Bonjour%20RAZAK%2C%20je%20suis%20intéressé%20par%20le%20Pack%20Maison%20Complète.%20Pouvez-vous%20me%20donner%20plus%20d%27informations%20?" target="_blank" class="btn btn-primary">📱 Demander ce pack</a>
+      </div>
+      <div style="text-align:center">
+        <div class="pack-label">À partir de</div>
+        <div class="pack-price">1 800 000</div>
+        <div style="color:var(--gold-light);font-size:.8rem">FCFA TTC</div>
+      </div>
+    </div>
+
+    <div class="pack-highlight" style="background:linear-gradient(135deg,#1a3a2e,#2d5a46)">
+      <div>
+        <h3>💼 Pack Bureau Pro</h3>
+        <p>Aménagez votre bureau ou espace de travail avec du mobilier professionnel. Idéal pour entreprises et freelances à Abidjan.</p>
+        <div class="pack-inclus">
+          <span class="pack-item">🖥️ Bureau + caisson</span>
+          <span class="pack-item">🪑 Fauteuil ergonomique</span>
+          <span class="pack-item">📚 Bibliothèque</span>
+          <span class="pack-item">🗄️ Armoire de rangement</span>
+          <span class="pack-item">💡 Lampe bureau</span>
+          <span class="pack-item">🚚 Installation incluse</span>
+        </div>
+        <a href="https://wa.me/2250797388202?text=Bonjour%20RAZAK%2C%20je%20suis%20intéressé%20par%20le%20Pack%20Bureau%20Pro.%20Pouvez-vous%20me%20donner%20plus%20d%27informations%20?" target="_blank" class="btn btn-primary">📱 Demander ce pack</a>
+      </div>
+      <div style="text-align:center">
+        <div class="pack-label">À partir de</div>
+        <div class="pack-price">650 000</div>
+        <div style="color:var(--gold-light);font-size:.8rem">FCFA TTC</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- AVANTAGES -->
+<section class="section" style="background:var(--off-white)">
+  <div class="container">
+    <div class="section-header">
+      <span class="eyebrow">Notre engagement</span>
+      <h2>Pourquoi choisir RAZAK pour votre ameublement</h2>
+    </div>
+    <div class="avantages-ameublement">
+      <div class="avantage-a"><div class="av-icon">🚚</div><h4>Livraison Abidjan</h4><p>Livraison et installation incluses dans Abidjan et proches banlieues.</p></div>
+      <div class="avantage-a"><div class="av-icon">💰</div><h4>Prix compétitifs</h4><p>Des prix justes avec possibilité de négociation sur les grandes commandes.</p></div>
+      <div class="avantage-a"><div class="av-icon">📐</div><h4>Sur mesure</h4><p>Commandes personnalisées selon vos dimensions et préférences esthétiques.</p></div>
+      <div class="avantage-a"><div class="av-icon">🤝</div><h4>Conseil déco</h4><p>Notre équipe vous conseille pour harmoniser votre intérieur selon votre budget.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FORMULAIRE DEVIS -->
+<section class="section" style="background:var(--white)">
+  <div class="container">
+    <div class="section-header">
+      <span class="eyebrow">Projet sur mesure</span>
+      <h2>Demandez votre devis</h2>
+      <p>Décrivez votre projet d'ameublement et nous vous proposons une solution adaptée à votre budget.</p>
+    </div>
+    <div class="devis-section" style="max-width:700px;margin:0 auto">
+      <form id="devisAmeubleForm">
+        <div class="form-grid">
+          <div class="form-group">
+            <label class="form-label">Votre nom *</label>
+            <input type="text" class="form-input" id="da-nom" placeholder="Nom complet" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">WhatsApp *</label>
+            <input type="tel" class="form-input" id="da-tel" placeholder="+225 07 XX XX XX XX" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Type de projet</label>
+            <select class="form-select" id="da-type">
+              <option value="">Choisir</option>
+              <option value="Maison complète">Ameublement maison complète</option>
+              <option value="Salon uniquement">Salon uniquement</option>
+              <option value="Chambre(s)">Chambre(s)</option>
+              <option value="Bureau/Espace pro">Bureau / Espace professionnel</option>
+              <option value="Salle à manger">Salle à manger</option>
+              <option value="Décoration">Décoration et accessoires</option>
+              <option value="Autre">Autre projet</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Budget prévu</label>
+            <select class="form-select" id="da-budget">
+              <option value="">Indiquer votre budget</option>
+              <option value="Moins de 500 000 FCFA">Moins de 500 000 FCFA</option>
+              <option value="500 000 – 1 000 000 FCFA">500 000 – 1 000 000 FCFA</option>
+              <option value="1 000 000 – 2 000 000 FCFA">1 000 000 – 2 000 000 FCFA</option>
+              <option value="Plus de 2 000 000 FCFA">Plus de 2 000 000 FCFA</option>
+              <option value="À discuter">À discuter</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Localisation</label>
+            <input type="text" class="form-input" id="da-lieu" placeholder="Quartier, commune...">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Délai souhaité</label>
+            <select class="form-select" id="da-delai">
+              <option value="">Quand ?</option>
+              <option value="Urgent (moins de 2 semaines)">Urgent (moins de 2 semaines)</option>
+              <option value="1 mois">Dans 1 mois</option>
+              <option value="2-3 mois">Dans 2 à 3 mois</option>
+              <option value="Pas pressé">Pas pressé</option>
+            </select>
+          </div>
+          <div class="form-group full">
+            <label class="form-label">Décrivez votre projet *</label>
+            <textarea class="form-textarea" id="da-description" rows="5" placeholder="Décrivez votre espace, vos goûts, les meubles souhaités, le style décoratif (moderne, traditionnel, minimaliste...), et toute information utile pour vous proposer la meilleure solution." required></textarea>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-whatsapp btn-full btn-lg" style="margin-top:8px">📱 Envoyer ma demande de devis</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ AMEUBLEMENT -->
+<section class="section" style="background:var(--white)">
+  <div class="container">
+    <div class="section-header">
+      <span class="eyebrow">Questions fréquentes</span>
+      <h2>Ameublement à Abidjan — FAQ</h2>
+    </div>
+    <div style="max-width:800px;margin:0 auto">
+      <div class="faq-item">
+        <button class="faq-question">La livraison et l'installation sont-elles incluses ?</button>
+        <div class="faq-answer"><p>Oui, pour les packs ameublement et pour toute commande dépassant un certain montant, la livraison et l'installation sont incluses dans tout Abidjan. Précisez votre adresse lors de votre demande sur WhatsApp et notre équipe vous indique les conditions exactes.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">Quels sont les délais de livraison ?</button>
+        <div class="faq-answer"><p>Les délais varient selon la disponibilité du produit. Pour les articles en stock, la livraison se fait généralement sous 2 à 5 jours ouvrés à Abidjan. Pour les commandes sur mesure ou les packs complets, nous vous communiquons un délai précis après confirmation.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">Proposez-vous des packs pour meubler un logement entier ?</button>
+        <div class="faq-answer"><p>Oui, nous proposons des packs clé en main : le <strong>Pack Maison</strong> (salon + chambre + salle à manger) et le <strong>Pack Bureau</strong>. Ces packs sont personnalisables selon vos préférences et votre budget. Contactez-nous pour obtenir un devis gratuit.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">Puis-je commander un meuble sur mesure ?</button>
+        <div class="faq-answer"><p>Nous travaillons avec des fournisseurs qui proposent des finitions et dimensions adaptées. Décrivez vos besoins (couleur, matière, dimensions) sur WhatsApp au <strong>+225 07 97 38 82 02</strong> et nous vous soumettons une proposition personnalisée.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">Comment passer une commande ?</button>
+        <div class="faq-answer"><p>Parcourez notre catalogue, choisissez le meuble ou le pack qui vous convient, puis cliquez sur "Commander via WhatsApp". Notre équipe vous confirme la disponibilité, le tarif et la date de livraison dans les plus brefs délais.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type":"Question","name":"La livraison et l'installation sont-elles incluses ?","acceptedAnswer":{"@type":"Answer","text":"Oui, pour les packs ameublement et les commandes dépassant un certain montant, livraison et installation sont incluses dans tout Abidjan."}},
+    {"@type":"Question","name":"Quels sont les délais de livraison ?","acceptedAnswer":{"@type":"Answer","text":"Pour les articles en stock, la livraison se fait généralement sous 2 à 5 jours ouvrés à Abidjan."}},
+    {"@type":"Question","name":"Proposez-vous des packs pour meubler un logement entier ?","acceptedAnswer":{"@type":"Answer","text":"Oui : Pack Maison (salon + chambre + salle à manger) et Pack Bureau, personnalisables selon vos préférences et votre budget."}},
+    {"@type":"Question","name":"Puis-je commander un meuble sur mesure ?","acceptedAnswer":{"@type":"Answer","text":"Oui, décrivez vos besoins (couleur, matière, dimensions) sur WhatsApp au +225 07 97 38 82 02 et nous vous soumettons une proposition personnalisée."}},
+    {"@type":"Question","name":"Comment passer une commande ?","acceptedAnswer":{"@type":"Answer","text":"Choisissez le meuble ou le pack dans le catalogue, cliquez sur 'Commander via WhatsApp'. Notre équipe confirme disponibilité, tarif et date de livraison."}}
+  ]
+}
+</script>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="cta-content">
+    <span class="eyebrow">Besoin d'un conseil ?</span>
+    <h2>Contactez notre équipe</h2>
+    <p>Pour toute question sur nos meubles, nos délais ou nos prix, notre équipe vous répond rapidement sur WhatsApp.</p>
+    <div class="cta-actions">
+      <a href="https://wa.me/2250797388202?text=Bonjour%20RAZAK%2C%20je%20souhaite%20des%20informations%20sur%20vos%20meubles%20et%20services%20d%27ameublement." target="_blank" class="btn btn-whatsapp btn-lg">📱 Nous contacter</a>
+    </div>
+  </div>
+</section>
+
+<!--script-->
+<script>
+/* ── Formulaire devis ── */
+document.getElementById('devisAmeubleForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const nom   = document.getElementById('da-nom').value;
+  const tel   = document.getElementById('da-tel').value;
+  const type  = document.getElementById('da-type').value;
+  const budget= document.getElementById('da-budget').value;
+  const lieu  = document.getElementById('da-lieu').value;
+  const delai = document.getElementById('da-delai').value;
+  const desc  = document.getElementById('da-description').value;
+  const text  = `Bonjour RAZAK Multi Service,\n\nDemande de devis ameublement :\n\n👤 Nom : ${nom}\n📱 WhatsApp : ${tel}\n🏠 Type de projet : ${type}\n💰 Budget : ${budget}\n📍 Localisation : ${lieu}\n⏱️ Délai : ${delai}\n\n📝 Description :\n${desc}`;
+  window.open(`https://wa.me/2250797388202?text=${encodeURIComponent(text)}`, '_blank');
+});
+</script>

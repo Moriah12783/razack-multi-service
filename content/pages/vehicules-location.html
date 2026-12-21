@@ -1,0 +1,283 @@
+<!-- Contenu repris mot pour mot de l'ancienne page vehicules-location.html (refonte 2026-12) -->
+
+<!--styles-->
+  <style>
+    .location-type-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 48px; }
+    .location-type-card { border-radius: var(--radius-lg); padding: 36px; border: 2px solid var(--gray-200); background: var(--white); cursor: pointer; transition: var(--transition); text-align: center; }
+    .location-type-card.active { border-color: var(--gold); background: rgba(201,168,76,0.05); }
+    .location-type-card:hover { border-color: var(--gold); transform: translateY(-4px); box-shadow: var(--shadow-md); }
+    .location-type-icon { font-size: 3rem; margin-bottom: 16px; }
+    .location-type-card h3 { font-family: var(--font-display); font-size: 1.3rem; color: var(--navy); margin-bottom: 8px; }
+    .location-type-card p { color: var(--gray-600); font-size: .9rem; line-height: 1.6; }
+    .tarif-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .tarif-card { background: var(--white); border-radius: var(--radius-md); padding: 28px; border: 1px solid var(--gray-200); text-align: center; transition: var(--transition); }
+    .tarif-card:hover { border-color: var(--gold); box-shadow: var(--shadow-md); transform: translateY(-4px); }
+    .tarif-card.featured { border-color: var(--gold); background: var(--navy); color: var(--white); }
+    .tarif-duration { font-size: .78rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--gold); margin-bottom: 12px; }
+    .tarif-card.featured .tarif-duration { color: var(--gold-light); }
+    .tarif-price { font-family: var(--font-display); font-size: 2rem; font-weight: 700; color: var(--navy); margin: 8px 0; }
+    .tarif-card.featured .tarif-price { color: var(--white); }
+    .tarif-unit { font-size: .78rem; color: var(--gray-400); }
+    .tarif-card.featured .tarif-unit { color: rgba(255,255,255,.5); }
+    .tarif-features { margin: 20px 0; text-align: left; }
+    .tarif-feature { display: flex; align-items: center; gap: 8px; font-size: .85rem; color: var(--gray-600); padding: 6px 0; border-bottom: 1px solid var(--gray-200); }
+    .tarif-card.featured .tarif-feature { color: rgba(255,255,255,.7); border-color: rgba(255,255,255,.1); }
+    .avantages-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    .avantage-card { text-align: center; padding: 28px 16px; }
+    .avantage-icon { font-size: 2.5rem; margin-bottom: 14px; }
+    .avantage-card h4 { font-family: var(--font-display); font-size: 1rem; color: var(--navy); margin-bottom: 8px; }
+    .avantage-card p { font-size: .85rem; color: var(--gray-600); line-height: 1.5; }
+    .devis-form { background: var(--white); border-radius: var(--radius-lg); padding: 48px; box-shadow: var(--shadow-md); max-width: 700px; margin: 0 auto; }
+    @media(max-width:768px) {
+      .location-type-cards { grid-template-columns: 1fr; }
+      .tarif-grid { grid-template-columns: 1fr; }
+      .avantages-grid { grid-template-columns: 1fr 1fr; }
+    }
+    .faq-item { border-bottom: 1px solid var(--gray-200); }
+    .faq-question { width: 100%; background: none; border: none; text-align: left; padding: 20px 0; font-family: var(--font-display); font-size: 1rem; font-weight: 600; color: var(--navy); cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+    .faq-question::after { content: '+'; font-size: 1.4rem; color: var(--gold); flex-shrink: 0; transition: transform .3s; }
+    .faq-question.open::after { transform: rotate(45deg); }
+    .faq-answer { max-height: 0; overflow: hidden; transition: max-height .35s ease; }
+    .faq-answer p { padding-bottom: 18px; color: var(--gray-600); line-height: 1.7; }
+  </style>
+
+<!--intro-->
+<!-- INTRO SEO -->
+<section class="section" style="background:var(--white);padding:48px 0 0">
+  <div class="container">
+    <div style="max-width:820px">
+      <h2>Location de voiture à Abidjan — avec ou sans chauffeur</h2>
+      <p>RAZAK Multi Service propose des solutions de <strong>location de véhicules à Abidjan</strong> adaptées à tous vos besoins : déplacements professionnels, transfert aéroport, événements familiaux ou missions de longue durée. Choisissez entre la <strong>location avec chauffeur</strong> — idéale si vous souhaitez vous concentrer sur votre activité — ou la <strong>location sans chauffeur</strong> pour une liberté totale à votre rythme.</p>
+      <p>Notre flotte couvre berlines, SUV, minibus et pick-ups, disponibles à la journée, à la semaine ou au mois. Nous intervenons dans tout Abidjan : Cocody, Plateau, Marcory, Yopougon, Riviera, Angré, Abobo. <strong>Tarifs transparents, disponibilité immédiate, réservation en 2 minutes sur WhatsApp au +225 07 97 38 82 02.</strong></p>
+    </div>
+  </div>
+</section>
+
+<!--extra-->
+<!-- TARIFS -->
+<section class="section" style="background:var(--white)">
+  <div class="container">
+    <div class="section-header">
+      <span class="eyebrow">Transparence</span>
+      <h2>Nos tarifs de référence</h2>
+      <p>Des prix clairs selon la durée et le type de véhicule. Contactez-nous pour un devis personnalisé.</p>
+    </div>
+    <div class="tarif-grid">
+      <div class="tarif-card">
+        <div class="tarif-duration">Location à la journée</div>
+        <div class="tarif-price">À partir de</div>
+        <div style="font-family:var(--font-display);font-size:2.2rem;font-weight:700;color:var(--gold)">25 000</div>
+        <div class="tarif-unit">FCFA / jour</div>
+        <div class="tarif-features">
+          <div class="tarif-feature">✅ Berlines et compactes</div>
+          <div class="tarif-feature">✅ Kilométrage inclus</div>
+          <div class="tarif-feature">✅ Assurance incluse</div>
+          <div class="tarif-feature">⚡ Disponibilité immédiate</div>
+        </div>
+        <a href="https://wa.me/2250797388202?text=Bonjour%20RAZAK%2C%20je%20souhaite%20louer%20un%20v%C3%A9hicule%20%C3%A0%20la%20journ%C3%A9e." target="_blank" class="btn btn-outline btn-full btn-sm">Réserver</a>
+      </div>
+      <div class="tarif-card featured">
+        <div style="background:var(--gold);color:var(--navy);font-size:.7rem;font-weight:700;padding:4px 12px;border-radius:20px;display:inline-block;margin-bottom:12px;letter-spacing:.05em">POPULAIRE</div>
+        <div class="tarif-duration">Location à la semaine</div>
+        <div class="tarif-price">À partir de</div>
+        <div style="font-family:var(--font-display);font-size:2.2rem;font-weight:700;color:var(--gold)">150 000</div>
+        <div class="tarif-unit">FCFA / semaine</div>
+        <div class="tarif-features">
+          <div class="tarif-feature">✅ Tous types de véhicules</div>
+          <div class="tarif-feature">✅ Kilométrage illimité</div>
+          <div class="tarif-feature">✅ Assurance incluse</div>
+          <div class="tarif-feature">✅ Assistance 24h/24</div>
+        </div>
+        <a href="https://wa.me/2250797388202?text=Bonjour%20RAZAK%2C%20je%20souhaite%20louer%20un%20v%C3%A9hicule%20%C3%A0%20la%20semaine." target="_blank" class="btn btn-whatsapp btn-full btn-sm">Réserver</a>
+      </div>
+      <div class="tarif-card">
+        <div class="tarif-duration">Location au mois</div>
+        <div class="tarif-price">À partir de</div>
+        <div style="font-family:var(--font-display);font-size:2.2rem;font-weight:700;color:var(--gold)">450 000</div>
+        <div class="tarif-unit">FCFA / mois</div>
+        <div class="tarif-features">
+          <div class="tarif-feature">✅ Tarif dégressif</div>
+          <div class="tarif-feature">✅ Kilométrage illimité</div>
+          <div class="tarif-feature">✅ Assurance incluse</div>
+          <div class="tarif-feature">✅ Entretien inclus</div>
+        </div>
+        <a href="https://wa.me/2250797388202?text=Bonjour%20RAZAK%2C%20je%20souhaite%20louer%20un%20v%C3%A9hicule%20au%20mois." target="_blank" class="btn btn-outline btn-full btn-sm">Réserver</a>
+      </div>
+    </div>
+    <p style="text-align:center;color:var(--gray-400);font-size:.82rem;margin-top:24px">* Les tarifs varient selon le type de véhicule et la formule choisie. Contactez-nous pour un devis précis.</p>
+  </div>
+</section>
+
+<!-- AVANTAGES -->
+<section class="section" style="background:var(--off-white)">
+  <div class="container">
+    <div class="section-header">
+      <span class="eyebrow">Pourquoi nous choisir</span>
+      <h2>La location RAZAK, c'est simple</h2>
+    </div>
+    <div class="avantages-grid">
+      <div class="avantage-card">
+        <div class="avantage-icon">⚡</div>
+        <h4>Disponibilité rapide</h4>
+        <p>Véhicule disponible en quelques heures après confirmation de votre réservation.</p>
+      </div>
+      <div class="avantage-card">
+        <div class="avantage-icon">🛡️</div>
+        <h4>Assurance incluse</h4>
+        <p>Tous nos véhicules de location sont assurés. Roulez en toute sérénité.</p>
+      </div>
+      <div class="avantage-card">
+        <div class="avantage-icon">📱</div>
+        <h4>Contact direct</h4>
+        <p>Réservez directement via WhatsApp sans formulaire compliqué ni attente.</p>
+      </div>
+      <div class="avantage-card">
+        <div class="avantage-icon">💰</div>
+        <h4>Prix transparents</h4>
+        <p>Pas de frais cachés. Le prix annoncé est le prix payé, toutes charges comprises.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FORMULAIRE DEVIS -->
+<section class="section" style="background:var(--white)">
+  <div class="container">
+    <div class="section-header">
+      <span class="eyebrow">Réservation</span>
+      <h2>Demandez votre devis</h2>
+      <p>Remplissez ce formulaire et nous vous recontactons via WhatsApp dans les meilleurs délais.</p>
+    </div>
+    <div class="devis-form">
+      <form id="devisForm">
+        <div class="form-grid">
+          <div class="form-group">
+            <label class="form-label">Nom complet *</label>
+            <input type="text" class="form-input" id="dv-nom" placeholder="Votre nom" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">WhatsApp *</label>
+            <input type="tel" class="form-input" id="dv-tel" placeholder="+225 07 XX XX XX XX" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Formule souhaitée</label>
+            <select class="form-select" id="dv-formule">
+              <option value="">Choisir une formule</option>
+              <option value="Avec chauffeur">Avec chauffeur</option>
+              <option value="Sans chauffeur">Sans chauffeur</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Durée</label>
+            <select class="form-select" id="dv-duree">
+              <option value="">Durée souhaitée</option>
+              <option value="1 journée">1 journée</option>
+              <option value="Plusieurs jours">Plusieurs jours</option>
+              <option value="1 semaine">1 semaine</option>
+              <option value="1 mois ou plus">1 mois ou plus</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Date de début</label>
+            <input type="date" class="form-input" id="dv-date">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Type de véhicule</label>
+            <select class="form-select" id="dv-type">
+              <option value="">Type souhaité</option>
+              <option value="Berline">Berline</option>
+              <option value="SUV">SUV</option>
+              <option value="Pick-up">Pick-up</option>
+              <option value="Minibus">Minibus</option>
+              <option value="Peu importe">Peu importe</option>
+            </select>
+          </div>
+          <div class="form-group full">
+            <label class="form-label">Destination / usage prévu</label>
+            <input type="text" class="form-input" id="dv-destination" placeholder="Ex: Aéroport, déplacements professionnels, voyage Abidjan-Yamoussoukro...">
+          </div>
+          <div class="form-group full">
+            <label class="form-label">Message complémentaire</label>
+            <textarea class="form-textarea" id="dv-message" placeholder="Précisez vos besoins particuliers..."></textarea>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-whatsapp btn-full btn-lg" style="margin-top:8px">📱 Envoyer ma demande via WhatsApp</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ LOCATION -->
+<section class="section" style="background:var(--white)">
+  <div class="container">
+    <div class="section-header">
+      <span class="eyebrow">Questions fréquentes</span>
+      <h2>Location de véhicules à Abidjan — FAQ</h2>
+    </div>
+    <div style="max-width:800px;margin:0 auto">
+      <div class="faq-item">
+        <button class="faq-question">Quelle est la durée minimale de location ?</button>
+        <div class="faq-answer"><p>La durée minimale est d'une journée (24 h). Nous proposons aussi des formules à la demi-journée pour les transferts ponctuels comme un aller-retour aéroport. Contactez-nous sur WhatsApp pour un devis rapide.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">Quels documents sont nécessaires pour louer un véhicule ?</button>
+        <div class="faq-answer"><p>Pour une location sans chauffeur, nous demandons une pièce d'identité valide (CNI ou passeport) et un permis de conduire en cours de validité. Pour la location avec chauffeur, aucun permis n'est exigé.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">La livraison du véhicule est-elle possible à l'aéroport ou à l'hôtel ?</button>
+        <div class="faq-answer"><p>Oui, nous livrons et récupérons les véhicules directement à l'aéroport Félix Houphouët-Boigny, dans les hôtels et dans tout Abidjan. Précisez votre lieu de prise en charge dans votre demande WhatsApp.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">Les tarifs incluent-ils le carburant ?</button>
+        <div class="faq-answer"><p>Le carburant est à la charge du locataire pour les locations sans chauffeur. Pour les locations avec chauffeur, un forfait carburant peut être inclus selon la formule choisie. Tous les détails sont précisés lors de la confirmation de réservation.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">Comment réserver rapidement un véhicule de location ?</button>
+        <div class="faq-answer"><p>La réservation se fait en 2 minutes via WhatsApp au <strong>+225 07 97 38 82 02</strong>. Indiquez vos dates, le type de véhicule souhaité et votre destination. Notre équipe vous confirme la disponibilité et le tarif immédiatement.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type":"Question","name":"Quelle est la durée minimale de location ?","acceptedAnswer":{"@type":"Answer","text":"La durée minimale est d'une journée (24 h). Nous proposons aussi des formules à la demi-journée pour les transferts ponctuels."}},
+    {"@type":"Question","name":"Quels documents sont nécessaires pour louer un véhicule ?","acceptedAnswer":{"@type":"Answer","text":"Pour une location sans chauffeur : pièce d'identité valide et permis de conduire. Pour la location avec chauffeur, aucun permis n'est exigé."}},
+    {"@type":"Question","name":"La livraison du véhicule est-elle possible à l'aéroport ou à l'hôtel ?","acceptedAnswer":{"@type":"Answer","text":"Oui, nous livrons et récupérons les véhicules à l'aéroport Félix Houphouët-Boigny, dans les hôtels et dans tout Abidjan."}},
+    {"@type":"Question","name":"Les tarifs incluent-ils le carburant ?","acceptedAnswer":{"@type":"Answer","text":"Le carburant est à la charge du locataire pour les locations sans chauffeur. Pour les locations avec chauffeur, un forfait carburant peut être inclus selon la formule choisie."}},
+    {"@type":"Question","name":"Comment réserver rapidement un véhicule de location ?","acceptedAnswer":{"@type":"Answer","text":"La réservation se fait en 2 minutes via WhatsApp au +225 07 97 38 82 02. Indiquez vos dates, le type de véhicule et votre destination."}}
+  ]
+}
+</script>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="cta-content">
+    <span class="eyebrow">Besoin urgent ?</span>
+    <h2>Contactez-nous directement</h2>
+    <p>Pour une réservation rapide ou une question, notre équipe répond sur WhatsApp.</p>
+    <div class="cta-actions">
+      <a href="https://wa.me/2250797388202?text=Bonjour%20RAZAK%2C%20je%20souhaite%20louer%20un%20v%C3%A9hicule%20rapidement." target="_blank" class="btn btn-whatsapp btn-lg">📱 WhatsApp maintenant</a>
+    </div>
+  </div>
+</section>
+
+<!--script-->
+<script>
+// Formulaire devis
+document.getElementById('devisForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const nom = document.getElementById('dv-nom').value;
+  const tel = document.getElementById('dv-tel').value;
+  const formule = document.getElementById('dv-formule').value;
+  const duree = document.getElementById('dv-duree').value;
+  const date = document.getElementById('dv-date').value;
+  const type = document.getElementById('dv-type').value;
+  const destination = document.getElementById('dv-destination').value;
+  const message = document.getElementById('dv-message').value;
+  const text = `Bonjour RAZAK Multi Service,\n\nDemande de devis location :\n\n👤 Nom : ${nom}\n📱 WhatsApp : ${tel}\n🔑 Formule : ${formule}\n📅 Durée : ${duree}\n📆 Date début : ${date}\n🚗 Type véhicule : ${type}\n📍 Destination : ${destination}\n\n💬 ${message}`;
+  window.open(`https://wa.me/2250797388202?text=${encodeURIComponent(text)}`, '_blank');
+});
+</script>
