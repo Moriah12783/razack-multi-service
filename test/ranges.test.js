@@ -2,7 +2,8 @@ const { test } = require('node:test');
 const assert = require('node:assert');
 const { budgetSteps } = require('../lib/ranges');
 
-const isRound = v => /^[125]0*$/.test(String(v));
+// Valeur ronde = un seul chiffre significatif (70 000, 900 000, 2 000 000…)
+const isRound = v => /^[1-9]0*$/.test(String(v));
 
 test('budgetSteps renvoie 1 à 4 paliers croissants et arrondis, couvrant le max', () => {
   const s = budgetSteps([25000, 30000, 40000, 50000]);
@@ -20,4 +21,10 @@ test('budgetSteps sur de grands prix (vente immobilière)', () => {
 
 test('budgetSteps ignore les prix nuls ou absents', () => {
   assert.deepStrictEqual(budgetSteps([null, 0, undefined, '']), []);
+});
+
+test('budgetSteps distingue les prix serrés (location auto réelle)', () => {
+  const prix = [40000, 45000, 55000, 55000, 60000, 60000, 65000, 65000, 65000, 70000, 70000, 70000, 70000,
+    70000, 70000, 75000, 80000, 80000, 80000, 85000, 85000, 90000, 120000, 400000, 450000, 450000, 650000, 950000];
+  assert.deepStrictEqual(budgetSteps(prix), [70000, 90000, 1000000]);
 });

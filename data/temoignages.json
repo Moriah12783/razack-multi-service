@@ -1,0 +1,50 @@
+[
+  {
+    "nom": "Koné A.",
+    "role": "Achat véhicule · Cocody",
+    "texte": "J'ai acheté mon Toyota Prado via RAZAK. Tout était transparent, le prix annoncé était le prix payé. Aucune mauvaise surprise. Je recommande vivement.",
+    "initiale": "K",
+    "couleur": "#0A1F44",
+    "couleurTexte": "#C9A84C"
+  },
+  {
+    "nom": "Diabaté M.",
+    "role": "Location avec chauffeur · Plateau",
+    "texte": "J'ai loué un véhicule avec chauffeur pour un déplacement professionnel. Service ponctuel, chauffeur courtois, véhicule impeccable. Exactement ce qu'il me fallait.",
+    "initiale": "D",
+    "couleur": "#0D6E6E",
+    "couleurTexte": "#fff"
+  },
+  {
+    "nom": "Touré B.",
+    "role": "Location immobilier · Riviera",
+    "texte": "RAZAK m'a aidé à trouver un appartement meublé à Riviera en moins d'une semaine. L'équipe est réactive sur WhatsApp et très professionnelle. Merci !",
+    "initiale": "T",
+    "couleur": "#5B3E8F",
+    "couleurTexte": "#fff"
+  },
+  {
+    "nom": "Coulibaly F.",
+    "role": "Vente véhicule · Yopougon",
+    "texte": "J'ai vendu mon véhicule en 3 semaines grâce à RAZAK. Ils ont tout géré : les photos, les contacts, la transaction. Je n'ai rien eu à faire.",
+    "initiale": "C",
+    "couleur": "#1B6B3A",
+    "couleurTexte": "#fff"
+  },
+  {
+    "nom": "Ouattara S.",
+    "role": "Ameublement · Angré",
+    "texte": "Le pack ameublement salon est excellent. Livraison rapide, installation soignée, meubles de qualité. Le rapport qualité-prix est très bon pour Abidjan.",
+    "initiale": "O",
+    "couleur": "#C9780C",
+    "couleurTexte": "#fff"
+  },
+  {
+    "nom": "N'Guessan P.",
+    "role": "Court séjour · Zone 4",
+    "texte": "Très bonne expérience pour la location de résidence en court séjour. Appartement propre, bien équipé, WiFi rapide. Je reviendrai certainement.",
+    "initiale": "N",
+    "couleur": "#8B1F3F",
+    "couleurTexte": "#fff"
+  }
+]

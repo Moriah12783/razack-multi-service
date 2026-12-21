@@ -12,7 +12,9 @@ const { copyStatic } = require('./lib/copy-static');
 const { buildKb } = require('./lib/kb');
 const { makeThumbs } = require('./lib/thumbs');
 const { applyShell } = require('./lib/render/shell');
-const { renderCatalogue, renderImmoHub } = require('./lib/render/catalogue');
+const { renderCatalogue, renderImmoHub, optionsFor, unitFor } = require('./lib/render/catalogue');
+const { renderHome } = require('./lib/render/home');
+const { pickLatest } = require('./lib/latest');
 const { PAGES } = require('./lib/pages');
 
 const ROOT = __dirname;
@@ -105,6 +107,31 @@ async function run() {
     if (!sitemap.some(e => e.path === page.url)) sitemap.push({ path: page.url, priority: '0.9', changefreq: 'weekly' });
   }
   writePage('/immobilier', renderImmoHub(byPage, thumbs));
+
+  // Accueil : onglets de recherche (ordre du spec), dernières annonces, témoignages
+  const HOME_TABS = [
+    ['residences-meublees', 'Résidence meublée', 'quartier'],
+    ['location-maisons', 'Maison à louer', 'quartier'],
+    ['vente-immobiliere', 'Achat maison', 'quartier'],
+    ['vehicules-vente', 'Voiture à vendre', 'type'],
+    ['vehicules-location', 'Location auto', 'type'],
+    ['ameublement', 'Meubles', 'room']
+  ];
+  const tabs = HOME_TABS.map(([key, label, field]) => {
+    const page = PAGES[key];
+    const items = byPage[key];
+    return {
+      id: key, label, target: page.url, field,
+      options: optionsFor(field, items, page),
+      steps: optionsFor('max', items, page).map(o => Number(o.value)),
+      unit: unitFor(page, items)
+    };
+  });
+  const byCategory = {};
+  for (const k of Object.keys(CATEGORIES)) byCategory[k] = loadCategory(k);
+  const tFile = path.join(ROOT, 'data', 'temoignages.json');
+  const testimonials = fs.existsSync(tFile) ? JSON.parse(fs.readFileSync(tFile, 'utf8')) : [];
+  writePage('/index', renderHome({ latest: pickLatest(byCategory), testimonials, tabs }, thumbs));
   console.log(`[build] catalogue: ${Object.keys(PAGES).length} pages + /immobilier`);
 
   // Blog

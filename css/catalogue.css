@@ -152,3 +152,9 @@ body { background: var(--off-white); }
 .detail-gallery img { width: 100%; height: auto; border-radius: 14px; }
 .detail-noimg { aspect-ratio: 4 / 3; border-radius: 14px; background: var(--rz-grad); color: rgba(255,255,255,.6); display: flex; align-items: center; justify-content: center; }
 @media (max-width: 860px) { .rz-detail { grid-template-columns: 1fr; } .rz-detail-aside { position: static; } }
+
+/* Bandeau de chiffres : « Grand Abidjan » sur une seule ligne */
+.stats-bar .stat-number { white-space: nowrap; font-size: clamp(1.4rem, 3vw, 2.4rem); }
+
+/* Accueil : 6 dernières annonces en 3 colonnes (3 + 3) */
+@media (min-width: 900px) { .rz-grid-3 { grid-template-columns: repeat(3, 1fr); } }
