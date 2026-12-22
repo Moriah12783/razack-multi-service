@@ -44,7 +44,7 @@ test('accueil : photo du directeur, canonical, contenu repris', () => {
   const html = renderHome({ latest, testimonials, tabs }, new Map());
   assert.ok(html.includes('/images/directeur.jpg'));
   assert.ok(html.includes('<link rel="canonical" href="https://www.razak-multiservices.com/">'));
-  assert.ok(html.includes('Trois pôles, une vision'));
+  assert.ok(html.includes('Achetez, louez ou vendez votre véhicule'));
   assert.ok(html.includes('"@type"'));
 });
 
@@ -53,4 +53,14 @@ test('accueil : un onglet peut proposer plusieurs critères (type + marque)', ()
   t2[3] = { ...t2[3], fields: [{ name: 'type', options: [{ value: 'suv', label: 'SUV' }] }, { name: 'marque', options: [{ value: 'toyota', label: 'Toyota' }] }] };
   const html = renderHome({ latest, testimonials, tabs: t2 }, new Map());
   assert.ok(html.includes('name="marque"') && html.includes('<option value="toyota">Toyota</option>'));
+});
+
+test('accueil : trois métiers, seuls les onglets du premier sont visibles', () => {
+  const byUnivers = [tabs[3], tabs[4], tabs[0], tabs[1], tabs[2], tabs[5]].map((t, i) => ({ ...t, count: i + 1 }));
+  const html = renderHome({ latest, testimonials, tabs: byUnivers }, new Map());
+  assert.strictEqual((html.match(/class="rz-pan"/g) || []).length, 3);
+  const hidden = [...html.matchAll(/role="tab"[^>]*?( hidden)?>/g)].map(m => Boolean(m[1]));
+  assert.deepStrictEqual(hidden, [false, false, true, true, true, true]);
+  assert.ok(html.includes('12 annonces'), 'immobilier = 3 + 4 + 5');
+  assert.ok(!html.includes('★'), 'pas de note inventée');
 });

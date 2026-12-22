@@ -18,9 +18,9 @@ test('renderArticle produit une page indexable avec schema, canonical, corps, CT
   assert.match(html, /wa\.me\/2250797388202/);    // CTA
 });
 
-test('renderArticle affiche un header dégradé quand pas de cover', () => {
+test('renderArticle affiche le titre en tête quand pas de cover', () => {
   const html = renderArticle(art);
-  assert.match(html, /linear-gradient/);
+  assert.match(html, /class="article-head"/);
   assert.match(html, /Acheter une voiture à Abidjan/);
 });
 

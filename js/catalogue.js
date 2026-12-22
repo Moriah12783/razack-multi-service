@@ -22,7 +22,11 @@
         card.hidden = !ok;
         if (ok) shown++;
       });
-      if (counter) counter.textContent = shown + ' annonce' + (shown > 1 ? 's' : '');
+      // Le total est déjà en tête de page : le compteur ne sert qu'une fois un filtre choisi.
+      if (counter) {
+        counter.textContent = shown + (shown > 1 ? ' annonces correspondent' : ' annonce correspond') + ' à votre recherche';
+        counter.parentNode.hidden = !shown || !Object.keys(criteria).some(function (k) { return criteria[k] != null && criteria[k] !== ''; });
+      }
       if (noMatch) noMatch.hidden = shown !== 0;
       Array.prototype.forEach.call(form.elements, function (el) {
         if (!el.name) return;

@@ -1,37 +1,36 @@
 /* ============================================================
-   RAZAK MULTI SERVICE — style.css Phase 2
-   Design : Luxury Refined | Bleu #0A1F44 | Or #C9A84C
-   Fonts : Playfair Display + DM Sans
+   RAZAK MULTI SERVICE — style.css variante élégante
+   Tenor Sans (titres) + Figtree (texte), chargées par lib/render/shell.js
    ============================================================ */
 
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap');
 
 :root {
-  --navy: #0A1F44;
-  --navy-light: #1a3a6e;
-  --navy-dark: #060f22;
-  --gold: #C9A84C;
-  --gold-light: #e2c97e;
-  --gold-dark: #a88736;
+  /* Couleurs du logo : bleu nuit et ambre ; vert des haies d'Abidjan pour « écrire à Razak ». */
+  --navy: #0A2850;
+  --navy-light: #1C4273;
+  --navy-dark: #071D3B;
+  --gold: #FCB959;
+  --gold-light: #FCB959;
+  --gold-dark: #8A5A12;
   --white: #ffffff;
-  --off-white: #f8f7f4;
-  --gray-100: #f4f4f6;
-  --gray-200: #e8e8ed;
-  --gray-400: #9999aa;
-  --gray-600: #555566;
-  --gray-800: #2a2a3a;
-  --green: #25D366;
-  --green-dark: #1ebe5d;
-  --red: #e74c3c;
-  --font-display: 'Playfair Display', Georgia, serif;
-  --font-body: 'DM Sans', 'Segoe UI', sans-serif;
-  --radius-sm: 6px;
-  --radius-md: 12px;
-  --radius-lg: 20px;
-  --shadow-sm: 0 2px 8px rgba(10,31,68,0.08);
-  --shadow-md: 0 8px 28px rgba(10,31,68,0.12);
-  --shadow-lg: 0 20px 60px rgba(10,31,68,0.18);
-  --transition: all 0.3s cubic-bezier(0.4,0,0.2,1);
+  --off-white: #F1F4F7;
+  --gray-100: #F1F4F7;
+  --gray-200: #D6DDE5;
+  --gray-400: #66748A;
+  --gray-600: #4A586C;
+  --gray-800: #22314A;
+  --green: #1B5E45;
+  --green-dark: #134734;
+  --red: #A8322A;
+  --font-display: 'Tenor Sans', Optima, Candara, sans-serif;
+  --font-body: 'Figtree', 'Segoe UI', sans-serif;
+  --radius-sm: 4px;
+  --radius-md: 4px;
+  --radius-lg: 4px;
+  --shadow-sm: none;
+  --shadow-md: none;
+  --shadow-lg: none;
+  --transition: color .2s, background-color .2s, border-color .2s;
 }
 
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}

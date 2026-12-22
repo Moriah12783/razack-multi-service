@@ -12,7 +12,7 @@ const item = {
 
 test('renderDetail produces indexable HTML with price, specs, gallery, schema', () => {
   const html = renderDetail(item, 'vente', []);
-  assert.match(html, /<h1[^>]*>JETOUR T2 XWD TRAVEL 2026<\/h1>/);
+  assert.match(html, /<h1[^>]*>Jetour T2 XWD Travel 2026<\/h1>/);
   assert.match(html, /32 000 000 FCFA/);
   assert.match(html, /Kilométrage/);
   assert.match(html, /images\/annonces\/a\.jpg/);

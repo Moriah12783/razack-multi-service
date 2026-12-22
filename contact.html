@@ -321,8 +321,8 @@ function switchContact(mode) {
   const cfEmailInput = document.getElementById('cf-email');
 
   if (mode === 'wa') {
-    btnWa.style.background = '#25d366';
-    btnWa.style.borderColor = '#25d366';
+    btnWa.style.background = 'var(--green)';
+    btnWa.style.borderColor = 'var(--green)';
     btnWa.style.color = '#fff';
     btnEmail.style.background = '#fff';
     btnEmail.style.borderColor = 'var(--gray-200)';
@@ -333,7 +333,7 @@ function switchContact(mode) {
     cfEmailInput.required = false;
     submitBtn.className = 'btn btn-whatsapp btn-full btn-lg';
     submitBtn.style.marginTop = '8px';
-    submitBtn.innerHTML = '📱 Envoyer via WhatsApp';
+    submitBtn.textContent = 'Envoyer via WhatsApp';
     submitHint.textContent = 'Votre message sera envoyé directement sur notre WhatsApp professionnel.';
   } else {
     btnEmail.style.background = 'var(--navy)';
@@ -348,7 +348,7 @@ function switchContact(mode) {
     cfEmailInput.required = true;
     submitBtn.className = 'btn btn-primary btn-full btn-lg';
     submitBtn.style.marginTop = '8px';
-    submitBtn.innerHTML = '📧 Envoyer par Email';
+    submitBtn.textContent = 'Envoyer par email';
     submitHint.textContent = 'Votre message sera envoyé à notre adresse email professionnelle.';
   }
 }

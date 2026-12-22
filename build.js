@@ -110,11 +110,11 @@ async function run() {
 
   // Accueil : onglets de recherche (ordre du spec), dernières annonces, témoignages
   const HOME_TABS = [
+    ['vehicules-vente', 'Voiture à vendre', ['marque', 'type']],
+    ['vehicules-location', 'Location auto', ['marque', 'type']],
     ['residences-meublees', 'Résidence meublée', ['quartier']],
     ['location-maisons', 'Maison à louer', ['quartier']],
     ['vente-immobiliere', 'Achat maison', ['quartier']],
-    ['vehicules-vente', 'Voiture à vendre', ['marque', 'type']],
-    ['vehicules-location', 'Location auto', ['marque', 'type']],
     ['ameublement', 'Meubles', ['room']]
   ];
   const tabs = HOME_TABS.map(([key, label, names]) => {
@@ -124,7 +124,8 @@ async function run() {
       id: key, label, target: page.url,
       fields: names.map(name => ({ name, options: optionsFor(name, items, page) })),
       steps: optionsFor('max', items, page).map(o => Number(o.value)),
-      unit: unitFor(page, items)
+      unit: unitFor(page, items),
+      count: items.filter(i => (i.status || i.statut) !== 'sold').length
     };
   });
   const byCategory = {};
